@@ -16,7 +16,7 @@ function getGateway() {
 // ---------- Translation comparison ----------
 export const translationCompare = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z.object({ verseKey: z.string().regex(/^\d+:\d+$/) }).parse(d),
   )
   .handler(async ({ data }) => {
@@ -89,7 +89,7 @@ const QuizSchema = z.object({
 
 export const generateQuiz = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         topic: z.string().min(2).max(120),
@@ -152,7 +152,7 @@ export const generateQuiz = createServerFn({ method: "POST" })
 // ---------- Memorization coach ----------
 export const memorizationCoach = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         surah: z.number().int().min(1).max(114),
@@ -176,7 +176,7 @@ export const memorizationCoach = createServerFn({ method: "POST" })
 // ---------- Revision planner ----------
 export const revisionPlanner = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         memorizedSurahs: z.array(z.number().int().min(1).max(114)).min(1),
@@ -198,7 +198,7 @@ export const revisionPlanner = createServerFn({ method: "POST" })
 // ---------- Mistake checker (student recitation transcript vs actual ayah) ----------
 export const mistakeChecker = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         verseKey: z.string().regex(/^\d+:\d+$/),
@@ -226,7 +226,7 @@ export const mistakeChecker = createServerFn({ method: "POST" })
 // ---------- Listening test evaluation ----------
 export const listeningTest = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({
         verseKey: z.string().regex(/^\d+:\d+$/),

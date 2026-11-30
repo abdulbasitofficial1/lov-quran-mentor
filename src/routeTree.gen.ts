@@ -9,86 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ToolsRouteImport } from './routes/tools'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SearchRouteImport } from './routes/search'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as RecitersRouteImport } from './routes/reciters'
-import { Route as McpRouteImport } from './routes/mcp'
-import { Route as LearnRouteImport } from './routes/learn'
-import { Route as HadithRouteImport } from './routes/hadith'
-import { Route as ChatRouteImport } from './routes/chat'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as QuranIndexRouteImport } from './routes/quran.index'
-import { Route as HadithIndexRouteImport } from './routes/hadith.index'
-import { Route as QuranBookmarksRouteImport } from './routes/quran.bookmarks'
-import { Route as QuranSurahIdRouteImport } from './routes/quran.$surahId'
-import { Route as HadithBookIdRouteImport } from './routes/hadith.$bookId'
-import { Route as CoursesLevelRouteImport } from './routes/courses.$level'
-import { Route as ApiTranscribeChunkRouteImport } from './routes/api/transcribe-chunk'
-import { Route as ApiTajweedFeedbackRouteImport } from './routes/api/tajweed-feedback'
-import { Route as ApiMistakeCheckVoiceRouteImport } from './routes/api/mistake-check-voice'
-import { Route as ApiMistakeCheckTextRouteImport } from './routes/api/mistake-check-text'
-import { Route as ApiChatRouteImport } from './routes/api/chat'
-import { Route as AuthenticatedRevisionRouteImport } from './routes/_authenticated/revision'
-import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
-import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
-import { Route as AuthenticatedHifzRouteImport } from './routes/_authenticated/hifz'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
-import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as HadithRouteImport } from './routes/hadith'
+import { Route as LearnRouteImport } from './routes/learn'
+import { Route as McpRouteImport } from './routes/mcp'
+import { Route as RecitersRouteImport } from './routes/reciters'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
-import { Route as QuranPagePageIdRouteImport } from './routes/quran.page.$pageId'
-import { Route as QuranJuzJuzIdRouteImport } from './routes/quran.juz.$juzId'
-import { Route as QuranHizbHizbIdRouteImport } from './routes/quran.hizb.$hizbId'
-import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedHifzRouteImport } from './routes/_authenticated/hifz'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
+import { Route as AuthenticatedRevisionRouteImport } from './routes/_authenticated/revision'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ApiMistakeCheckTextRouteImport } from './routes/api/mistake-check-text'
+import { Route as ApiMistakeCheckVoiceRouteImport } from './routes/api/mistake-check-voice'
+import { Route as ApiTajweedFeedbackRouteImport } from './routes/api/tajweed-feedback'
+import { Route as ApiTranscribeChunkRouteImport } from './routes/api/transcribe-chunk'
+import { Route as CoursesLevelRouteImport } from './routes/courses.$level'
+import { Route as HadithIndexRouteImport } from './routes/hadith.index'
+import { Route as HadithBookIdRouteImport } from './routes/hadith.$bookId'
+import { Route as QuranIndexRouteImport } from './routes/quran.index'
+import { Route as QuranSurahIdRouteImport } from './routes/quran.$surahId'
+import { Route as QuranBookmarksRouteImport } from './routes/quran.bookmarks'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as QuranHizbHizbIdRouteImport } from './routes/quran.hizb.$hizbId'
+import { Route as QuranJuzJuzIdRouteImport } from './routes/quran.juz.$juzId'
+import { Route as QuranPagePageIdRouteImport } from './routes/quran.page.$pageId'
 
-const ToolsRoute = ToolsRouteImport.update({
-  id: '/tools',
-  path: '/tools',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SearchRoute = SearchRouteImport.update({
-  id: '/search',
-  path: '/search',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RecitersRoute = RecitersRouteImport.update({
-  id: '/reciters',
-  path: '/reciters',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LearnRoute = LearnRouteImport.update({
-  id: '/learn',
-  path: '/learn',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HadithRoute = HadithRouteImport.update({
-  id: '/hadith',
-  path: '/hadith',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChatRoute = ChatRouteImport.update({
-  id: '/chat',
-  path: '/chat',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -96,88 +60,66 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const HadithRoute = HadithRouteImport.update({
+  id: '/hadith',
+  path: '/hadith',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QuranIndexRoute = QuranIndexRouteImport.update({
-  id: '/quran/',
-  path: '/quran/',
+const LearnRoute = LearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HadithIndexRoute = HadithIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => HadithRoute,
-} as any)
-const QuranBookmarksRoute = QuranBookmarksRouteImport.update({
-  id: '/quran/bookmarks',
-  path: '/quran/bookmarks',
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QuranSurahIdRoute = QuranSurahIdRouteImport.update({
-  id: '/quran/$surahId',
-  path: '/quran/$surahId',
+const RecitersRoute = RecitersRouteImport.update({
+  id: '/reciters',
+  path: '/reciters',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HadithBookIdRoute = HadithBookIdRouteImport.update({
-  id: '/$bookId',
-  path: '/$bookId',
-  getParentRoute: () => HadithRoute,
-} as any)
-const CoursesLevelRoute = CoursesLevelRouteImport.update({
-  id: '/courses/$level',
-  path: '/courses/$level',
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiTranscribeChunkRoute = ApiTranscribeChunkRouteImport.update({
-  id: '/api/transcribe-chunk',
-  path: '/api/transcribe-chunk',
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiTajweedFeedbackRoute = ApiTajweedFeedbackRouteImport.update({
-  id: '/api/tajweed-feedback',
-  path: '/api/tajweed-feedback',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiMistakeCheckVoiceRoute = ApiMistakeCheckVoiceRouteImport.update({
-  id: '/api/mistake-check-voice',
-  path: '/api/mistake-check-voice',
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiMistakeCheckTextRoute = ApiMistakeCheckTextRouteImport.update({
-  id: '/api/mistake-check-text',
-  path: '/api/mistake-check-text',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiChatRoute = ApiChatRouteImport.update({
-  id: '/api/chat',
-  path: '/api/chat',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedRevisionRoute = AuthenticatedRevisionRouteImport.update({
-  id: '/revision',
-  path: '/revision',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
-  id: '/reports',
-  path: '/reports',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedHifzRoute = AuthenticatedHifzRouteImport.update({
-  id: '/hifz',
-  path: '/hifz',
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
@@ -185,36 +127,84 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const AuthenticatedHifzRoute = AuthenticatedHifzRouteImport.update({
+  id: '/hifz',
+  path: '/hifz',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const Char91DotwellKnownChar93OauthProtectedResourceRoute =
-  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
-    id: '/.well-known/oauth-protected-resource',
-    path: '/.well-known/oauth-protected-resource',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Char91DotmcpChar93ListToolsRoute =
-  Char91DotmcpChar93ListToolsRouteImport.update({
-    id: '/.mcp/list-tools',
-    path: '/.mcp/list-tools',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const QuranPagePageIdRoute = QuranPagePageIdRouteImport.update({
-  id: '/quran/page/$pageId',
-  path: '/quran/page/$pageId',
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRevisionRoute = AuthenticatedRevisionRouteImport.update({
+  id: '/revision',
+  path: '/revision',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QuranJuzJuzIdRoute = QuranJuzJuzIdRouteImport.update({
-  id: '/quran/juz/$juzId',
-  path: '/quran/juz/$juzId',
+const ApiMistakeCheckTextRoute = ApiMistakeCheckTextRouteImport.update({
+  id: '/api/mistake-check-text',
+  path: '/api/mistake-check-text',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QuranHizbHizbIdRoute = QuranHizbHizbIdRouteImport.update({
-  id: '/quran/hizb/$hizbId',
-  path: '/quran/hizb/$hizbId',
+const ApiMistakeCheckVoiceRoute = ApiMistakeCheckVoiceRouteImport.update({
+  id: '/api/mistake-check-voice',
+  path: '/api/mistake-check-voice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTajweedFeedbackRoute = ApiTajweedFeedbackRouteImport.update({
+  id: '/api/tajweed-feedback',
+  path: '/api/tajweed-feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTranscribeChunkRoute = ApiTranscribeChunkRouteImport.update({
+  id: '/api/transcribe-chunk',
+  path: '/api/transcribe-chunk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CoursesLevelRoute = CoursesLevelRouteImport.update({
+  id: '/courses/$level',
+  path: '/courses/$level',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HadithIndexRoute = HadithIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HadithRoute,
+} as any)
+const HadithBookIdRoute = HadithBookIdRouteImport.update({
+  id: '/$bookId',
+  path: '/$bookId',
+  getParentRoute: () => HadithRoute,
+} as any)
+const QuranIndexRoute = QuranIndexRouteImport.update({
+  id: '/quran/',
+  path: '/quran/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranSurahIdRoute = QuranSurahIdRouteImport.update({
+  id: '/quran/$surahId',
+  path: '/quran/$surahId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranBookmarksRoute = QuranBookmarksRouteImport.update({
+  id: '/quran/bookmarks',
+  path: '/quran/bookmarks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotmcpChar93InvokeToolToolRoute =
@@ -223,9 +213,19 @@ const Char91DotmcpChar93InvokeToolToolRoute =
     path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
-const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
-  id: '/.lovable/oauth/consent',
-  path: '/.lovable/oauth/consent',
+const QuranHizbHizbIdRoute = QuranHizbHizbIdRouteImport.update({
+  id: '/quran/hizb/$hizbId',
+  path: '/quran/hizb/$hizbId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranJuzJuzIdRoute = QuranJuzJuzIdRouteImport.update({
+  id: '/quran/juz/$juzId',
+  path: '/quran/juz/$juzId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuranPagePageIdRoute = QuranPagePageIdRouteImport.update({
+  id: '/quran/page/$pageId',
+  path: '/quran/page/$pageId',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -488,74 +488,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/tools': {
-      id: '/tools'
-      path: '/tools'
-      fullPath: '/tools'
-      preLoaderRoute: typeof ToolsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/search': {
-      id: '/search'
-      path: '/search'
-      fullPath: '/search'
-      preLoaderRoute: typeof SearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reciters': {
-      id: '/reciters'
-      path: '/reciters'
-      fullPath: '/reciters'
-      preLoaderRoute: typeof RecitersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/learn': {
-      id: '/learn'
-      path: '/learn'
-      fullPath: '/learn'
-      preLoaderRoute: typeof LearnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hadith': {
-      id: '/hadith'
-      path: '/hadith'
-      fullPath: '/hadith'
-      preLoaderRoute: typeof HadithRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chat': {
-      id: '/chat'
-      path: '/chat'
-      fullPath: '/chat'
-      preLoaderRoute: typeof ChatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -565,137 +502,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/quran/': {
-      id: '/quran/'
-      path: '/quran'
-      fullPath: '/quran/'
-      preLoaderRoute: typeof QuranIndexRouteImport
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hadith/': {
-      id: '/hadith/'
-      path: '/'
-      fullPath: '/hadith/'
-      preLoaderRoute: typeof HadithIndexRouteImport
-      parentRoute: typeof HadithRoute
-    }
-    '/quran/bookmarks': {
-      id: '/quran/bookmarks'
-      path: '/quran/bookmarks'
-      fullPath: '/quran/bookmarks'
-      preLoaderRoute: typeof QuranBookmarksRouteImport
+    '/hadith': {
+      id: '/hadith'
+      path: '/hadith'
+      fullPath: '/hadith'
+      preLoaderRoute: typeof HadithRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/quran/$surahId': {
-      id: '/quran/$surahId'
-      path: '/quran/$surahId'
-      fullPath: '/quran/$surahId'
-      preLoaderRoute: typeof QuranSurahIdRouteImport
+    '/learn': {
+      id: '/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof LearnRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hadith/$bookId': {
-      id: '/hadith/$bookId'
-      path: '/$bookId'
-      fullPath: '/hadith/$bookId'
-      preLoaderRoute: typeof HadithBookIdRouteImport
-      parentRoute: typeof HadithRoute
-    }
-    '/courses/$level': {
-      id: '/courses/$level'
-      path: '/courses/$level'
-      fullPath: '/courses/$level'
-      preLoaderRoute: typeof CoursesLevelRouteImport
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/transcribe-chunk': {
-      id: '/api/transcribe-chunk'
-      path: '/api/transcribe-chunk'
-      fullPath: '/api/transcribe-chunk'
-      preLoaderRoute: typeof ApiTranscribeChunkRouteImport
+    '/reciters': {
+      id: '/reciters'
+      path: '/reciters'
+      fullPath: '/reciters'
+      preLoaderRoute: typeof RecitersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/tajweed-feedback': {
-      id: '/api/tajweed-feedback'
-      path: '/api/tajweed-feedback'
-      fullPath: '/api/tajweed-feedback'
-      preLoaderRoute: typeof ApiTajweedFeedbackRouteImport
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/mistake-check-voice': {
-      id: '/api/mistake-check-voice'
-      path: '/api/mistake-check-voice'
-      fullPath: '/api/mistake-check-voice'
-      preLoaderRoute: typeof ApiMistakeCheckVoiceRouteImport
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/mistake-check-text': {
-      id: '/api/mistake-check-text'
-      path: '/api/mistake-check-text'
-      fullPath: '/api/mistake-check-text'
-      preLoaderRoute: typeof ApiMistakeCheckTextRouteImport
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/chat': {
-      id: '/api/chat'
-      path: '/api/chat'
-      fullPath: '/api/chat'
-      preLoaderRoute: typeof ApiChatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/revision': {
-      id: '/_authenticated/revision'
-      path: '/revision'
-      fullPath: '/revision'
-      preLoaderRoute: typeof AuthenticatedRevisionRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/reports': {
-      id: '/_authenticated/reports'
-      path: '/reports'
-      fullPath: '/reports'
-      preLoaderRoute: typeof AuthenticatedReportsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/profile': {
-      id: '/_authenticated/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof AuthenticatedProfileRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/hifz': {
-      id: '/_authenticated/hifz'
-      path: '/hifz'
-      fullPath: '/hifz'
-      preLoaderRoute: typeof AuthenticatedHifzRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/admin': {
-      id: '/_authenticated/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthenticatedAdminRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/.well-known/oauth-protected-resource': {
-      id: '/.well-known/oauth-protected-resource'
-      path: '/.well-known/oauth-protected-resource'
-      fullPath: '/.well-known/oauth-protected-resource'
-      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/list-tools': {
@@ -705,25 +579,137 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/quran/page/$pageId': {
-      id: '/quran/page/$pageId'
-      path: '/quran/page/$pageId'
-      fullPath: '/quran/page/$pageId'
-      preLoaderRoute: typeof QuranPagePageIdRouteImport
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/quran/juz/$juzId': {
-      id: '/quran/juz/$juzId'
-      path: '/quran/juz/$juzId'
-      fullPath: '/quran/juz/$juzId'
-      preLoaderRoute: typeof QuranJuzJuzIdRouteImport
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/hifz': {
+      id: '/_authenticated/hifz'
+      path: '/hifz'
+      fullPath: '/hifz'
+      preLoaderRoute: typeof AuthenticatedHifzRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reports': {
+      id: '/_authenticated/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AuthenticatedReportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/revision': {
+      id: '/_authenticated/revision'
+      path: '/revision'
+      fullPath: '/revision'
+      preLoaderRoute: typeof AuthenticatedRevisionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/quran/hizb/$hizbId': {
-      id: '/quran/hizb/$hizbId'
-      path: '/quran/hizb/$hizbId'
-      fullPath: '/quran/hizb/$hizbId'
-      preLoaderRoute: typeof QuranHizbHizbIdRouteImport
+    '/api/mistake-check-text': {
+      id: '/api/mistake-check-text'
+      path: '/api/mistake-check-text'
+      fullPath: '/api/mistake-check-text'
+      preLoaderRoute: typeof ApiMistakeCheckTextRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mistake-check-voice': {
+      id: '/api/mistake-check-voice'
+      path: '/api/mistake-check-voice'
+      fullPath: '/api/mistake-check-voice'
+      preLoaderRoute: typeof ApiMistakeCheckVoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/tajweed-feedback': {
+      id: '/api/tajweed-feedback'
+      path: '/api/tajweed-feedback'
+      fullPath: '/api/tajweed-feedback'
+      preLoaderRoute: typeof ApiTajweedFeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/transcribe-chunk': {
+      id: '/api/transcribe-chunk'
+      path: '/api/transcribe-chunk'
+      fullPath: '/api/transcribe-chunk'
+      preLoaderRoute: typeof ApiTranscribeChunkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/courses/$level': {
+      id: '/courses/$level'
+      path: '/courses/$level'
+      fullPath: '/courses/$level'
+      preLoaderRoute: typeof CoursesLevelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hadith/': {
+      id: '/hadith/'
+      path: '/'
+      fullPath: '/hadith/'
+      preLoaderRoute: typeof HadithIndexRouteImport
+      parentRoute: typeof HadithRoute
+    }
+    '/hadith/$bookId': {
+      id: '/hadith/$bookId'
+      path: '/$bookId'
+      fullPath: '/hadith/$bookId'
+      preLoaderRoute: typeof HadithBookIdRouteImport
+      parentRoute: typeof HadithRoute
+    }
+    '/quran/': {
+      id: '/quran/'
+      path: '/quran'
+      fullPath: '/quran/'
+      preLoaderRoute: typeof QuranIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran/$surahId': {
+      id: '/quran/$surahId'
+      path: '/quran/$surahId'
+      fullPath: '/quran/$surahId'
+      preLoaderRoute: typeof QuranSurahIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran/bookmarks': {
+      id: '/quran/bookmarks'
+      path: '/quran/bookmarks'
+      fullPath: '/quran/bookmarks'
+      preLoaderRoute: typeof QuranBookmarksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/invoke-tool/$tool': {
@@ -733,11 +719,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.lovable/oauth/consent': {
-      id: '/.lovable/oauth/consent'
-      path: '/.lovable/oauth/consent'
-      fullPath: '/.lovable/oauth/consent'
-      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+    '/quran/hizb/$hizbId': {
+      id: '/quran/hizb/$hizbId'
+      path: '/quran/hizb/$hizbId'
+      fullPath: '/quran/hizb/$hizbId'
+      preLoaderRoute: typeof QuranHizbHizbIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran/juz/$juzId': {
+      id: '/quran/juz/$juzId'
+      path: '/quran/juz/$juzId'
+      fullPath: '/quran/juz/$juzId'
+      preLoaderRoute: typeof QuranJuzJuzIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quran/page/$pageId': {
+      id: '/quran/page/$pageId'
+      path: '/quran/page/$pageId'
+      fullPath: '/quran/page/$pageId'
+      preLoaderRoute: typeof QuranPagePageIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

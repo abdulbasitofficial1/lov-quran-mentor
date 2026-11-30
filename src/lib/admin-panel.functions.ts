@@ -93,7 +93,7 @@ export const adminReadingStats = createServerFn({ method: "GET" })
 /** Admin: activity logs — merges recent domain events into a single feed. */
 export const adminActivityLogs = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z.object({ limit: z.number().int().min(1).max(300).default(120) }).parse(d ?? {}),
   )
   .handler(async ({ data, context }) => {
@@ -248,7 +248,7 @@ export const adminDbHealth = createServerFn({ method: "GET" })
 /** Admin: publish/unpublish an announcement. */
 export const setAnnouncementPublished = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z.object({ id: z.string().uuid(), published: z.boolean() }).parse(d),
   )
   .handler(async ({ data, context }) => {

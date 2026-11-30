@@ -32,7 +32,7 @@ export const claimFirstAdmin = createServerFn({ method: "POST" })
  */
 export const grantRoleByEmail = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z.object({ email: z.string().email(), role: RoleSchema }).parse(d),
   )
   .handler(async ({ data, context }) => {
@@ -70,7 +70,7 @@ export const grantRoleByEmail = createServerFn({ method: "POST" })
  */
 export const revokeRole = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z.object({ user_id: z.string().uuid(), role: RoleSchema }).parse(d),
   )
   .handler(async ({ data, context }) => {
@@ -176,7 +176,7 @@ export const listMyChildren = createServerFn({ method: "GET" })
  */
 export const linkParentChild = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
+  .validator((d: unknown) =>
     z
       .object({ parentEmail: z.string().email(), childEmail: z.string().email() })
       .parse(d),
