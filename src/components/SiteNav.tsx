@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { ProBadge } from "@/components/ProBadge";
 import { useUserRoles } from "@/hooks/use-user-roles";
-import { BookOpen, MessageSquare, Home, LogOut, User as UserIcon, Compass, LayoutDashboard, Search, Sparkles, Mic2, Mic, ChevronLeft, ChevronRight, Shield, Sun, Moon, ScrollText } from "lucide-react";
+import { BookOpen, BookMarked, MessageSquare, Home, LogOut, User as UserIcon, Compass, LayoutDashboard, Search, Sparkles, Mic2, Mic, ChevronLeft, ChevronRight, Shield, Sun, Moon, ScrollText } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 import { useEffect, useRef, useState } from "react";
 
@@ -193,6 +193,7 @@ function ScrollableNav({ user }: { user: boolean }) {
       >
         <NavLink to="/" icon={<Home className="size-4" />} label="Home" />
         <NavLink to="/quran" icon={<BookOpen className="size-4" />} label="Quran" />
+        <NavLink to="/revision" icon={<BookMarked className="size-4" />} label="Quran Revision" />
         <NavLink to="/hadith" icon={<ScrollText className="size-4" />} label="Hadith" />
         <NavLink to="/search" icon={<Search className="size-4" />} label="Search" />
         <NavLink to="/chat" icon={<MessageSquare className="size-4" />} label="AI Mentor" />

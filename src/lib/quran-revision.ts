@@ -147,6 +147,47 @@ export function parseCompletedPortions(value: unknown): CompletedPortion[] {
   });
 }
 
+export function assertVerseSequenceMatchesPortion(
+  verses: Array<{ verse_key: string }>,
+  portion: RevisionPortion,
+  counts: ChapterAyahCount[],
+): void {
+  if (
+    portion.startIndex < 0 ||
+    portion.endIndexExclusive - portion.startIndex !== portion.ayahCount ||
+    portion.ayahCount < 1 ||
+    verses.length !== portion.ayahCount
+  ) {
+    throw new Error("The Quran source returned an incomplete range.");
+  }
+
+  for (const [offset, verse] of verses.entries()) {
+    const expectedKey = verseKeyAt(portion.startIndex + offset, counts);
+    if (verse.verse_key !== expectedKey) {
+      throw new Error("The Quran source returned Ayat out of order or with a gap.");
+    }
+  }
+}
+
+export function getCurrentRevisionStreak(history: CompletedPortion[], now = new Date()): number {
+  const completedDays = new Set<number>();
+  for (const item of history) {
+    const timestamp = new Date(item.completedAt);
+    if (!Number.isFinite(timestamp.getTime())) continue;
+    completedDays.add(
+      Math.floor(Date.UTC(timestamp.getUTCFullYear(), timestamp.getUTCMonth(), timestamp.getUTCDate()) / 86_400_000),
+    );
+  }
+
+  const today = Math.floor(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 86_400_000);
+  const firstDay = completedDays.has(today) ? today : today - 1;
+  if (!completedDays.has(firstDay)) return 0;
+
+  let streak = 0;
+  while (completedDays.has(firstDay - streak)) streak += 1;
+  return streak;
+}
+
 export function currentRevisionPortion(
   counts: ChapterAyahCount[],
   durationDays: number,

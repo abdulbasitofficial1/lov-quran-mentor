@@ -1,8 +1,6 @@
 - [x] Confirm existing Quran data, audio, authentication, and navigation patterns.
 - [x] Confirm the owner-only Quran Revision plan table and access policies are available.
-- [ ] Add separate Quran Revision and Hifz links to the existing navigation without changing its layout.
-- [ ] Complete the signed-in `/revision` page, saving revision plans, portions, history, and weak Ayat.
-- [ ] Complete the signed-in `/hifz` workflow with Para-30-first sequencing, Sabaq/Sabqi/Manzil, saved progress, and weak Ayat.
-- [ ] Add owner-only Hifz plan storage while reusing the existing Hifz progress table and Quran/audio sources.
-- [ ] Test Quran coverage, sequence order, task locking, carry-forward, audio, persistence, and phone layouts for both modules.
+- [x] Add “Quran Revision” beside Quran in the existing navigation without changing its layout.
+- [ ] Complete the signed-in `/revision` page, saving plans, daily portions, history, and weak Ayat.
+- [ ] Test Quran coverage, sequence order, task locking, carry-forward, audio, persistence, and phone layout for Revision Mode.
 - [ ] Apply the required package security update and confirm the preview remains healthy.

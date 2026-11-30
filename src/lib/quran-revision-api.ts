@@ -1,6 +1,7 @@
 import type { QuranVerse } from "@/components/VerseCard";
 import { fetchSurahVerses } from "@/lib/quran-api";
 import {
+  assertVerseSequenceMatchesPortion,
   parseVerseKey,
   validateChapterCounts,
   type ChapterAyahCount,
@@ -46,9 +47,7 @@ export async function fetchRevisionPortion(
     );
   }
 
-  if (verses.length !== portion.ayahCount) {
-    throw new Error("The Quran source returned an incomplete range. Please retry.");
-  }
+  assertVerseSequenceMatchesPortion(verses, portion, await fetchRevisionChapterCounts());
   return verses;
 }
 

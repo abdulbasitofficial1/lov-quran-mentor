@@ -3,8 +3,10 @@ import { describe, test } from "node:test";
 import {
   createBalancedPortions,
   currentRevisionPortion,
+  getCurrentRevisionStreak,
   pendingRevisionPortions,
   totalAyahCount,
+  verseKeyAt,
   type ChapterAyahCount,
   type CompletedPortion,
 } from "./quran-revision";
@@ -41,7 +43,20 @@ describe("Quran revision scheduling", () => {
     strictEqual(cursor, 6236);
   });
 
-  for (const days of [30, 45, 60, 90]) {
+  test("keeps every Ayah in order without gaps or duplicates", () => {
+    const portions = createBalancedPortions(counts, 30);
+    const keys = portions.flatMap((portion) =>
+      Array.from({ length: portion.ayahCount }, (_, offset) =>
+        verseKeyAt(portion.startIndex + offset, counts),
+      ),
+    );
+    strictEqual(keys.length, 6236);
+    strictEqual(new Set(keys).size, 6236);
+    strictEqual(keys[0], "1:1");
+    strictEqual(keys[6235], "114:6");
+  });
+
+  for (const days of [30, 45, 60, 90, 120]) {
     test(`balances the ${days}-day plan by Ayah count`, () => {
       const portions = createBalancedPortions(counts, days);
       const sizes = portions.map((portion) => portion.ayahCount);
@@ -83,5 +98,14 @@ describe("Quran revision scheduling", () => {
       adjusted.reduce((sum, portion) => sum + portion.ayahCount, 0),
       6236 - first.ayahCount,
     );
+  });
+
+  test("counts a current daily streak without double-counting same-day portions", () => {
+    const history: CompletedPortion[] = [
+      { day: 1, startIndex: 0, endIndexExclusive: 1, startKey: "1:1", endKey: "1:1", ayahCount: 1, completedAt: "2026-11-28T10:00:00.000Z" },
+      { day: 2, startIndex: 1, endIndexExclusive: 2, startKey: "1:2", endKey: "1:2", ayahCount: 1, completedAt: "2026-11-29T10:00:00.000Z" },
+      { day: 3, startIndex: 2, endIndexExclusive: 3, startKey: "1:3", endKey: "1:3", ayahCount: 1, completedAt: "2026-11-29T12:00:00.000Z" },
+    ];
+    strictEqual(getCurrentRevisionStreak(history, new Date("2026-11-30T12:00:00.000Z")), 2);
   });
 });

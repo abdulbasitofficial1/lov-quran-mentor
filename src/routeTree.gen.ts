@@ -32,6 +32,7 @@ import { Route as ApiTajweedFeedbackRouteImport } from './routes/api/tajweed-fee
 import { Route as ApiMistakeCheckVoiceRouteImport } from './routes/api/mistake-check-voice'
 import { Route as ApiMistakeCheckTextRouteImport } from './routes/api/mistake-check-text'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AuthenticatedRevisionRouteImport } from './routes/_authenticated/revision'
 import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedHifzRouteImport } from './routes/_authenticated/hifz'
@@ -159,6 +160,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRevisionRoute = AuthenticatedRevisionRouteImport.update({
+  id: '/revision',
+  path: '/revision',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
@@ -242,6 +248,7 @@ export interface FileRoutesByFullPath {
   '/hifz': typeof AuthenticatedHifzRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
+  '/revision': typeof AuthenticatedRevisionRoute
   '/api/chat': typeof ApiChatRoute
   '/api/mistake-check-text': typeof ApiMistakeCheckTextRoute
   '/api/mistake-check-voice': typeof ApiMistakeCheckVoiceRoute
@@ -277,6 +284,7 @@ export interface FileRoutesByTo {
   '/hifz': typeof AuthenticatedHifzRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/reports': typeof AuthenticatedReportsRoute
+  '/revision': typeof AuthenticatedRevisionRoute
   '/api/chat': typeof ApiChatRoute
   '/api/mistake-check-text': typeof ApiMistakeCheckTextRoute
   '/api/mistake-check-voice': typeof ApiMistakeCheckVoiceRoute
@@ -315,6 +323,7 @@ export interface FileRoutesById {
   '/_authenticated/hifz': typeof AuthenticatedHifzRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
+  '/_authenticated/revision': typeof AuthenticatedRevisionRoute
   '/api/chat': typeof ApiChatRoute
   '/api/mistake-check-text': typeof ApiMistakeCheckTextRoute
   '/api/mistake-check-voice': typeof ApiMistakeCheckVoiceRoute
@@ -353,6 +362,7 @@ export interface FileRouteTypes {
     | '/hifz'
     | '/profile'
     | '/reports'
+    | '/revision'
     | '/api/chat'
     | '/api/mistake-check-text'
     | '/api/mistake-check-voice'
@@ -388,6 +398,7 @@ export interface FileRouteTypes {
     | '/hifz'
     | '/profile'
     | '/reports'
+    | '/revision'
     | '/api/chat'
     | '/api/mistake-check-text'
     | '/api/mistake-check-voice'
@@ -425,6 +436,7 @@ export interface FileRouteTypes {
     | '/_authenticated/hifz'
     | '/_authenticated/profile'
     | '/_authenticated/reports'
+    | '/_authenticated/revision'
     | '/api/chat'
     | '/api/mistake-check-text'
     | '/api/mistake-check-voice'
@@ -637,6 +649,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/revision': {
+      id: '/_authenticated/revision'
+      path: '/revision'
+      fullPath: '/revision'
+      preLoaderRoute: typeof AuthenticatedRevisionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/reports': {
       id: '/_authenticated/reports'
       path: '/reports'
@@ -730,6 +749,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedHifzRoute: typeof AuthenticatedHifzRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
+  AuthenticatedRevisionRoute: typeof AuthenticatedRevisionRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -738,6 +758,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedHifzRoute: AuthenticatedHifzRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
+  AuthenticatedRevisionRoute: AuthenticatedRevisionRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
