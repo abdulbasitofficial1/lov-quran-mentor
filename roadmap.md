@@ -1,6 +1,6 @@
-- [x] Confirm existing Quran data, audio, authentication, and navigation patterns.
-- [x] Confirm the owner-only Quran Revision plan table and access policies are available.
-- [x] Add “Quran Revision” beside Quran in the existing navigation without changing its layout.
-- [ ] Complete the signed-in `/revision` page, saving plans, daily portions, history, and weak Ayat.
-- [ ] Test Quran coverage, sequence order, task locking, carry-forward, audio, persistence, and phone layout for Revision Mode.
+- [x] Confirm existing Quran Revision, audio, authentication, Firebase, Profile, and Admin patterns.
+- [ ] Fix Revision per-Ayah/range/repeat playback and add confirmed deletion of only the signed-in user's saved plans.
+- [ ] Initialize Firebase App, Authentication, and Firestore from client-safe environment variables; document names in `.env.example`.
+- [ ] Preserve existing Supabase-backed Profile, Admin, and other features without migrating their data or authentication.
+- [ ] Test Revision audio, deletion, saving, task locking, carry-forward, mobile layout, and the project build.
 - [ ] Apply the required package security update and confirm the preview remains healthy.

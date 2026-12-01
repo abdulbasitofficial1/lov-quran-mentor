@@ -1,3 +1,4 @@
 - Keep Quran revision scheduling and range calculations in `src/lib/quran-revision.ts` so coverage and pending-task rules remain independently testable.
 - Keep Quran Revision Mode in the signed-in `/revision` route and reuse the existing user-owned plan table, Quran data, and shared audio player so it stays isolated from Hifz and other Quran features.
+- Keep Firebase client initialization centralized in `src/lib/firebase.ts` using public `VITE_FIREBASE_*` configuration, and retain Supabase for existing features until a separate migration is requested.
 - Keep Hifz sequencing and daily-task rules in `src/lib/hifz.ts` with its own owner-scoped plan table, so Para-30-first memorization stays independent from Quran Revision.

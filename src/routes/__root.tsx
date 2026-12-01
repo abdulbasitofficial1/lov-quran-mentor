@@ -178,6 +178,21 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    let active = true;
+    void import("@/lib/firebase")
+      .then(({ initializeFirebase }) => {
+        if (active) return initializeFirebase();
+        return null;
+      })
+      .catch((error: unknown) => {
+        console.error("Firebase client initialization failed.", error);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <AudioPlayerProvider>

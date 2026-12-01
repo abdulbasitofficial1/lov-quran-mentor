@@ -16,11 +16,23 @@ import {
   Repeat,
   ShieldCheck,
   Target,
+  Trash2,
   Volume2,
 } from "lucide-react";
 import { SiteNav } from "@/components/SiteNav";
 import { MobileNav } from "@/components/MobileNav";
 import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/use-auth";
 import { useAudioPlayer, type QueueItem } from "@/hooks/use-audio-player";
@@ -107,6 +119,7 @@ function RevisionPage() {
   const [customDuration, setCustomDuration] = useState("120");
   const [translation, setTranslation] = useState(131);
   const [showArabic, setShowArabic] = useState(true);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !user) void navigate({ to: "/auth", replace: true });
@@ -226,6 +239,24 @@ function RevisionPage() {
     onSuccess: invalidatePlan,
   });
 
+  const deletePlanMutation = useMutation({
+    mutationFn: async () => {
+      if (!user || !plan) throw new Error("Your saved revision plan is not available.");
+      const { error } = await supabase
+        .from("quran_revision_plans")
+        .delete()
+        .eq("user_id", user.id);
+      if (error) throw error;
+    },
+    onSuccess: async () => {
+      audio.stop();
+      queryClient.removeQueries({ queryKey: ["quran-revision-portion", user?.id] });
+      queryClient.removeQueries({ queryKey: ["quran-revision-weak-verses", user?.id] });
+      setDeleteDialogOpen(false);
+      await invalidatePlan();
+    },
+  });
+
   const durationDraft = durationChoice === "custom" ? Number(customDuration) : durationChoice;
   const durationIsValid = Number.isInteger(durationDraft) && durationDraft >= 1 && durationDraft <= 365;
   const displayedProgress = totalAyahs > 0 ? Math.min(100, Math.round((cursor / totalAyahs) * 100)) : 0;
@@ -235,6 +266,7 @@ function RevisionPage() {
     createPlanMutation.error?.message ??
     completeMutation.error?.message ??
     statusMutation.error?.message ??
+    deletePlanMutation.error?.message ??
     null;
 
   const startRange = (mode?: "ayah" | "surah") => {
@@ -245,7 +277,8 @@ function RevisionPage() {
 
   const playVerse = (verseKey: string) => {
     const index = rangeQueue.findIndex((item) => `${item.surah}:${item.ayah}` === verseKey);
-    if (index >= 0) void audio.loadQueue(rangeQueue, index, true);
+    const item = rangeQueue[index];
+    if (item) void audio.loadQueue([item], 0, true);
   };
 
   const toggleWeakAyah = async (verseKey: string) => {
@@ -412,24 +445,58 @@ function RevisionPage() {
                 <span className="font-medium capitalize text-foreground">{plan.status}</span>
                 {plan.status === "active" && <span className="text-muted-foreground">· unfinished Ayat stay assigned until completed</span>}
               </div>
-              {plan.status === "active" && (
-                <Button type="button" variant="outline" size="sm" disabled={statusMutation.isPending} onClick={() => statusMutation.mutate("paused")}>
-                  {statusMutation.isPending ? <Loader2 className="animate-spin" /> : <Pause />}
-                  Pause plan
-                </Button>
-              )}
-              {plan.status === "paused" && (
-                <Button type="button" variant="outline" size="sm" disabled={statusMutation.isPending} onClick={() => statusMutation.mutate("active")}>
-                  {statusMutation.isPending ? <Loader2 className="animate-spin" /> : <Play />}
-                  Resume plan
-                </Button>
-              )}
-              {plan.status === "completed" && (
-                <Button type="button" variant="outline" size="sm" disabled={createPlanMutation.isPending} onClick={() => createPlanMutation.mutate(plan.duration_days)}>
-                  {createPlanMutation.isPending ? <Loader2 className="animate-spin" /> : <Target />}
-                  Start another plan
-                </Button>
-              )}
+              <div className="flex flex-wrap items-center gap-2">
+                {plan.status === "active" && (
+                  <Button type="button" variant="outline" size="sm" disabled={statusMutation.isPending} onClick={() => statusMutation.mutate("paused")}>
+                    {statusMutation.isPending ? <Loader2 className="animate-spin" /> : <Pause />}
+                    Pause plan
+                  </Button>
+                )}
+                {plan.status === "paused" && (
+                  <Button type="button" variant="outline" size="sm" disabled={statusMutation.isPending} onClick={() => statusMutation.mutate("active")}>
+                    {statusMutation.isPending ? <Loader2 className="animate-spin" /> : <Play />}
+                    Resume plan
+                  </Button>
+                )}
+                {plan.status === "completed" && (
+                  <Button type="button" variant="outline" size="sm" disabled={createPlanMutation.isPending} onClick={() => createPlanMutation.mutate(plan.duration_days)}>
+                    {createPlanMutation.isPending ? <Loader2 className="animate-spin" /> : <Target />}
+                    Start another plan
+                  </Button>
+                )}
+                <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+                  <AlertDialogTrigger asChild>
+                    <Button type="button" variant="outline" size="sm" className="border-destructive/40 text-destructive hover:bg-destructive/10">
+                      <Trash2 /> Delete plan
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Delete your Quran Revision data?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This permanently removes your saved revision plans, completed portions, history, and Weak Ayat. It will not affect another user or your Hifz progress.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    {deletePlanMutation.error && (
+                      <p role="alert" className="text-sm text-destructive">{deletePlanMutation.error.message}</p>
+                    )}
+                    <AlertDialogFooter>
+                      <AlertDialogCancel disabled={deletePlanMutation.isPending}>Cancel</AlertDialogCancel>
+                      <AlertDialogAction
+                        disabled={deletePlanMutation.isPending}
+                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                        onClick={(event) => {
+                          event.preventDefault();
+                          deletePlanMutation.mutate();
+                        }}
+                      >
+                        {deletePlanMutation.isPending ? <Loader2 className="animate-spin" /> : <Trash2 />}
+                        Delete my revision data
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
             </div>
 
             {historyResult.error && <p role="alert" className="mb-8 text-sm text-destructive">{historyResult.error}</p>}
