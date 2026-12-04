@@ -1,6 +1,7 @@
-- [x] Confirm existing Quran Revision, audio, authentication, Firebase, Profile, and Admin patterns.
-- [ ] Fix Revision per-Ayah/range/repeat playback and add confirmed deletion of only the signed-in user's saved plans.
-- [ ] Initialize Firebase App, Authentication, and Firestore from client-safe environment variables; document names in `.env.example`.
-- [ ] Preserve existing Supabase-backed Profile, Admin, and other features without migrating their data or authentication.
-- [ ] Test Revision audio, deletion, saving, task locking, carry-forward, mobile layout, and the project build.
-- [ ] Apply the required package security update and confirm the preview remains healthy.
+- [x] Inspect the existing server functions, RLS policies, admin callers, root error boundary, and backend binding.
+- [ ] Refactor ordinary admin, community, and parent-child queries to authenticated RLS-scoped access.
+- [ ] Retain protected Auth Admin access only for account-email lookups and other truly privileged operations.
+- [ ] Add the narrow linked-parent read rule needed for child Hifz progress without changing stored data.
+- [ ] Fix the root error-boundary TypeScript mismatch without changing layout or routes.
+- [ ] Verify admin authorization, role listing/updates, parent links, community/admin functions, and the production preview build.
+- [ ] Confirm authentication and user-progress tables/data remain unchanged; report any remaining credential dependency.
