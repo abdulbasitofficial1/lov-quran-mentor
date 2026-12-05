@@ -24,6 +24,7 @@ export type Database = {
           threshold: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -54,6 +55,7 @@ export type Database = {
           published: boolean
           title: string
         }
+        ComputedFields: never
         Insert: {
           audience?: string
           author_id?: string | null
@@ -83,6 +85,7 @@ export type Database = {
           surah: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ayah: number
           created_at?: string
@@ -112,6 +115,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           description?: string | null
           id?: string
@@ -143,6 +147,7 @@ export type Database = {
           surah: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ayah?: number | null
           created_at?: string
@@ -171,6 +176,7 @@ export type Database = {
           resolved: boolean
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -193,49 +199,50 @@ export type Database = {
       }
       hifz_plans: {
         Row: {
-          completed_ayahs: Json
-          completed_juz: Json
-          completed_surahs: Json
+          completed_ayahs: NonNullable<Json>
+          completed_juz: NonNullable<Json>
+          completed_surahs: NonNullable<Json>
           created_at: string
-          current_task: Json
+          current_task: NonNullable<Json>
           daily_target: number
-          history: Json
+          history: NonNullable<Json>
           id: string
           starting_juz: number
           status: string
           updated_at: string
           user_id: string
-          weak_ayahs: Json
+          weak_ayahs: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
-          completed_ayahs?: Json
-          completed_juz?: Json
-          completed_surahs?: Json
+          completed_ayahs?: NonNullable<Json>
+          completed_juz?: NonNullable<Json>
+          completed_surahs?: NonNullable<Json>
           created_at?: string
-          current_task?: Json
+          current_task?: NonNullable<Json>
           daily_target?: number
-          history?: Json
+          history?: NonNullable<Json>
           id?: string
           starting_juz?: number
           status?: string
           updated_at?: string
           user_id: string
-          weak_ayahs?: Json
+          weak_ayahs?: NonNullable<Json>
         }
         Update: {
-          completed_ayahs?: Json
-          completed_juz?: Json
-          completed_surahs?: Json
+          completed_ayahs?: NonNullable<Json>
+          completed_juz?: NonNullable<Json>
+          completed_surahs?: NonNullable<Json>
           created_at?: string
-          current_task?: Json
+          current_task?: NonNullable<Json>
           daily_target?: number
-          history?: Json
+          history?: NonNullable<Json>
           id?: string
           starting_juz?: number
           status?: string
           updated_at?: string
           user_id?: string
-          weak_ayahs?: Json
+          weak_ayahs?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -250,6 +257,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           last_revised_at?: string | null
@@ -279,6 +287,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ayah: number
           surah: number
@@ -300,6 +309,7 @@ export type Database = {
           id: string
           parent_id: string
         }
+        ComputedFields: never
         Insert: {
           child_id: string
           created_at?: string
@@ -322,11 +332,12 @@ export type Database = {
           display_name: string | null
           id: string
           language: string
-          notification_prefs: Json
+          notification_prefs: NonNullable<Json>
           theme: string
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -334,7 +345,7 @@ export type Database = {
           display_name?: string | null
           id: string
           language?: string
-          notification_prefs?: Json
+          notification_prefs?: NonNullable<Json>
           theme?: string
           updated_at?: string
           username?: string | null
@@ -346,7 +357,7 @@ export type Database = {
           display_name?: string | null
           id?: string
           language?: string
-          notification_prefs?: Json
+          notification_prefs?: NonNullable<Json>
           theme?: string
           updated_at?: string
           username?: string | null
@@ -355,7 +366,7 @@ export type Database = {
       }
       quran_revision_plans: {
         Row: {
-          completed_portions: Json
+          completed_portions: NonNullable<Json>
           created_at: string
           duration_days: number
           id: string
@@ -363,10 +374,11 @@ export type Database = {
           status: string
           updated_at: string
           user_id: string
-          weak_ayahs: Json
+          weak_ayahs: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
-          completed_portions?: Json
+          completed_portions?: NonNullable<Json>
           created_at?: string
           duration_days: number
           id?: string
@@ -374,10 +386,10 @@ export type Database = {
           status?: string
           updated_at?: string
           user_id: string
-          weak_ayahs?: Json
+          weak_ayahs?: NonNullable<Json>
         }
         Update: {
-          completed_portions?: Json
+          completed_portions?: NonNullable<Json>
           created_at?: string
           duration_days?: number
           id?: string
@@ -385,7 +397,7 @@ export type Database = {
           status?: string
           updated_at?: string
           user_id?: string
-          weak_ayahs?: Json
+          weak_ayahs?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -401,16 +413,17 @@ export type Database = {
           pronunciation_score: number
           start_ayah: number
           surah_id: number
-          tajweed_notes: Json
+          tajweed_notes: NonNullable<Json>
           updated_at: string
           user_id: string
-          word_states: Json
+          word_states: NonNullable<Json>
           words_matched: number
           words_missing: number
           words_total: number
           words_wrong: number
           wpm: number
         }
+        ComputedFields: never
         Insert: {
           accuracy?: number
           ai_advice?: string | null
@@ -422,10 +435,10 @@ export type Database = {
           pronunciation_score?: number
           start_ayah: number
           surah_id: number
-          tajweed_notes?: Json
+          tajweed_notes?: NonNullable<Json>
           updated_at?: string
           user_id: string
-          word_states?: Json
+          word_states?: NonNullable<Json>
           words_matched?: number
           words_missing?: number
           words_total?: number
@@ -443,10 +456,10 @@ export type Database = {
           pronunciation_score?: number
           start_ayah?: number
           surah_id?: number
-          tajweed_notes?: Json
+          tajweed_notes?: NonNullable<Json>
           updated_at?: string
           user_id?: string
-          word_states?: Json
+          word_states?: NonNullable<Json>
           words_matched?: number
           words_missing?: number
           words_total?: number
@@ -462,6 +475,7 @@ export type Database = {
           student_id: string
           teacher_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -484,6 +498,7 @@ export type Database = {
           unlocked_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           achievement_id: string
           id?: string
@@ -517,6 +532,7 @@ export type Database = {
           user_id: string
           weekly_sessions_target: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           daily_minutes_target?: number
@@ -542,6 +558,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

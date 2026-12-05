@@ -22,6 +22,13 @@
       "when": 1795829266376,
       "tag": "0002_add_hifz_starting_juz",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796435722878,
+      "tag": "0003_allow_parents_read_linked_hifz_progress",
+      "breakpoints": true
     }
   ]
 }

@@ -39,12 +39,13 @@ export const grantRoleByEmail = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     // Verify caller is admin
-    const { data: adminCheck } = await supabaseAdmin
+    const { data: adminCheck, error: adminError } = await context.supabase
       .from("user_roles")
       .select("id")
       .eq("user_id", context.userId)
       .eq("role", "admin")
       .maybeSingle();
+    if (adminError) throw new Error(adminError.message);
     if (!adminCheck) throw new Error("Forbidden");
 
     // Find target user by email via Admin API
@@ -58,7 +59,7 @@ export const grantRoleByEmail = createServerFn({ method: "POST" })
     );
     if (!target) throw new Error("User not found");
 
-    const { error } = await supabaseAdmin
+    const { error } = await context.supabase
       .from("user_roles")
       .insert({ user_id: target.id, role: data.role });
     if (error && !/duplicate/i.test(error.message)) throw new Error(error.message);
@@ -74,15 +75,15 @@ export const revokeRole = createServerFn({ method: "POST" })
     z.object({ user_id: z.string().uuid(), role: RoleSchema }).parse(d),
   )
   .handler(async ({ data, context }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: adminCheck } = await supabaseAdmin
+    const { data: adminCheck, error: adminError } = await context.supabase
       .from("user_roles")
       .select("id")
       .eq("user_id", context.userId)
       .eq("role", "admin")
       .maybeSingle();
+    if (adminError) throw new Error(adminError.message);
     if (!adminCheck) throw new Error("Forbidden");
-    const { error } = await supabaseAdmin
+    const { error } = await context.supabase
       .from("user_roles")
       .delete()
       .eq("user_id", data.user_id)
@@ -97,21 +98,22 @@ export const revokeRole = createServerFn({ method: "POST" })
 export const listUsersWithRoles = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: adminCheck } = await supabaseAdmin
+    const { data: adminCheck, error: adminError } = await context.supabase
       .from("user_roles")
       .select("id")
       .eq("user_id", context.userId)
       .eq("role", "admin")
       .maybeSingle();
+    if (adminError) throw new Error(adminError.message);
     if (!adminCheck) throw new Error("Forbidden");
 
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: users, error: uErr } = await supabaseAdmin.auth.admin.listUsers({
       page: 1,
       perPage: 200,
     });
     if (uErr) throw new Error(uErr.message);
-    const { data: rolesRows, error: rErr } = await supabaseAdmin
+    const { data: rolesRows, error: rErr } = await context.supabase
       .from("user_roles")
       .select("user_id, role");
     if (rErr) throw new Error(rErr.message);
@@ -137,8 +139,7 @@ export const listUsersWithRoles = createServerFn({ method: "GET" })
 export const listMyChildren = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: links, error } = await supabaseAdmin
+    const { data: links, error } = await context.supabase
       .from("parent_child_links")
       .select("child_id")
       .eq("parent_id", context.userId);
@@ -146,14 +147,18 @@ export const listMyChildren = createServerFn({ method: "GET" })
     const childIds = (links ?? []).map((l) => l.child_id);
     if (childIds.length === 0) return [];
 
-    const { data: users } = await supabaseAdmin.auth.admin.listUsers({
-      page: 1,
-      perPage: 200,
-    });
-    const { data: hifz } = await supabaseAdmin
+    const { data: hifz, error: hifzError } = await context.supabase
       .from("hifz_progress")
       .select("user_id, surah, percent, status, streak_days")
       .in("user_id", childIds);
+    if (hifzError) throw new Error(hifzError.message);
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: users, error: usersError } = await supabaseAdmin.auth.admin.listUsers({
+      page: 1,
+      perPage: 200,
+    });
+    if (usersError) throw new Error(usersError.message);
 
     return childIds.map((cid) => {
       const u = users?.users.find((x) => x.id === cid);
@@ -182,19 +187,21 @@ export const linkParentChild = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ data, context }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: adminCheck } = await supabaseAdmin
+    const { data: adminCheck, error: adminError } = await context.supabase
       .from("user_roles")
       .select("id")
       .eq("user_id", context.userId)
       .eq("role", "admin")
       .maybeSingle();
+    if (adminError) throw new Error(adminError.message);
     if (!adminCheck) throw new Error("Forbidden");
 
-    const { data: list } = await supabaseAdmin.auth.admin.listUsers({
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: list, error: usersError } = await supabaseAdmin.auth.admin.listUsers({
       page: 1,
       perPage: 200,
     });
+    if (usersError) throw new Error(usersError.message);
     const parent = list?.users.find(
       (u) => u.email?.toLowerCase() === data.parentEmail.toLowerCase(),
     );
@@ -204,7 +211,7 @@ export const linkParentChild = createServerFn({ method: "POST" })
     if (!parent) throw new Error("Parent not found");
     if (!child) throw new Error("Child not found");
 
-    const { error } = await supabaseAdmin
+    const { error } = await context.supabase
       .from("parent_child_links")
       .insert({ parent_id: parent.id, child_id: child.id });
     if (error && !/duplicate/i.test(error.message)) throw new Error(error.message);

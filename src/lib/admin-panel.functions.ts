@@ -1,16 +1,18 @@
 import { createServerFn } from "@tanstack/react-start";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
 
 /** Verify the caller is an admin. Throws otherwise. */
-async function assertAdmin(userId: string) {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data } = await supabaseAdmin
+async function assertAdmin(supabase: SupabaseClient<Database>, userId: string) {
+  const { data, error } = await supabase
     .from("user_roles")
     .select("id")
     .eq("user_id", userId)
     .eq("role", "admin")
     .maybeSingle();
+  if (error) throw new Error(error.message);
   if (!data) throw new Error("Forbidden");
 }
 
@@ -18,15 +20,16 @@ async function assertAdmin(userId: string) {
 export const adminReadingStats = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    await assertAdmin(context.userId);
+    await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const since = new Date(Date.now() - 30 * 86400_000).toISOString();
-    const { data: sessions } = await supabaseAdmin
+    const { data: sessions, error: sessionsError } = await context.supabase
       .from("recitation_sessions")
       .select("user_id, duration_ms, words_matched, words_missing, accuracy, created_at")
       .gte("created_at", since)
       .limit(5000);
+    if (sessionsError) throw new Error(sessionsError.message);
 
     const rows = sessions ?? [];
     const totals = rows.reduce(
@@ -68,7 +71,8 @@ export const adminReadingStats = createServerFn({ method: "GET" })
       byUser.set(r.user_id, b);
     }
     const topIds = [...byUser.entries()].sort((a, b) => b[1].seconds - a[1].seconds).slice(0, 8);
-    const { data: users } = await supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 200 });
+    const { data: users, error: usersError } = await supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 200 });
+    if (usersError) throw new Error(usersError.message);
     const emailById = new Map(users?.users.map((u) => [u.id, u.email ?? ""]) ?? []);
     const topReaders = topIds.map(([id, v]) => ({
       user_id: id,
@@ -97,32 +101,37 @@ export const adminActivityLogs = createServerFn({ method: "GET" })
     z.object({ limit: z.number().int().min(1).max(300).default(120) }).parse(d ?? {}),
   )
   .handler(async ({ data, context }) => {
-    await assertAdmin(context.userId);
+    await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const [sessions, feedback, announcements, roles, users] = await Promise.all([
-      supabaseAdmin
+      context.supabase
         .from("recitation_sessions")
         .select("id, user_id, created_at, accuracy, duration_ms")
         .order("created_at", { ascending: false })
         .limit(data.limit),
-      supabaseAdmin
+      context.supabase
         .from("feedback")
         .select("id, user_id, category, message, created_at, resolved")
         .order("created_at", { ascending: false })
         .limit(50),
-      supabaseAdmin
+      context.supabase
         .from("announcements")
         .select("id, title, audience, created_at, published")
         .order("created_at", { ascending: false })
         .limit(50),
-      supabaseAdmin
+      context.supabase
         .from("user_roles")
         .select("id, user_id, role, created_at")
         .order("created_at", { ascending: false })
         .limit(50),
       supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 200 }),
     ]);
+
+    for (const result of [sessions, feedback, announcements, roles]) {
+      if (result.error) throw new Error(result.error.message);
+    }
+    if (users.error) throw new Error(users.error.message);
 
     const emailById = new Map(users.data?.users.map((u) => [u.id, u.email ?? ""]) ?? []);
 
@@ -195,9 +204,11 @@ export const adminActivityLogs = createServerFn({ method: "GET" })
 export const adminDbHealth = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    await assertAdmin(context.userId);
+    await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
+    // Global health counts span owner-private tables, so this admin-only view
+    // retains the privileged server client after RLS-backed admin validation.
     const tables = [
       "profiles",
       "user_roles",
@@ -252,9 +263,8 @@ export const setAnnouncementPublished = createServerFn({ method: "POST" })
     z.object({ id: z.string().uuid(), published: z.boolean() }).parse(d),
   )
   .handler(async ({ data, context }) => {
-    await assertAdmin(context.userId);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await context.supabase
       .from("announcements")
       .update({ published: data.published })
       .eq("id", data.id);
